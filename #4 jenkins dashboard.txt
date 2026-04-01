@@ -1,0 +1,28 @@
+Started by user ARJUN GANESH
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\ProgramData\Jenkins\.jenkins\workspace\llm-devops-pipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] echo
+Starting build...
+[Pipeline] echo
+Simulating failure...
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Send Logs to AI)
+[Pipeline] bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\llm-devops-pipeline>curl -X POST http://172.25.237.10:8000/analyze                -H "Content-Type: application/json"                 -d "{\"log\":\"Build failed due to dependency issue\",\"job_name\":\"llm-devops-pipeline\"}" 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     79   0      0 100     79      0     77   00:01   00:01             77100     79   0      0 100     79      0     39   00:02   00:02             39100     79   0      0 100     79      0     26   00:03   00:03             26100     79   0      0 100     79      0     19   00:04   00:04             19100     79   0      0 100     79      0     15   00:05   00:05             15100     79   0      0 100     79      0     13   00:06   00:06              0100     79   0      0 100     79      0     11   00:07   00:07              0100     79   0      0 100     79      0      9   00:08   00:08              0100     79   0      0 100     79      0      8   00:09   00:09              0100     79   0      0 100     79      0      7   00:11   00:10   00:01      0100     79   0      0 100     79      0      7   00:11   00:11              0100     79   0      0 100     79      0      6   00:13   00:12   00:01      0100     79   0      0 100     79      0      6   00:13   00:13              0100     79   0      0 100     79      0      5   00:15   00:14   00:01      0100     79   0      0 100     79      0      5   00:15   00:15              0100     79   0      0 100     79      0      4   00:19   00:16   00:03      0100    835 100    756 100     79     46      4   00:19   00:16   00:03    145100    835 100    756 100     79     46      4   00:19   00:16   00:03    145100    835 100    756 100     79     46      4   00:19   00:16   00:03    145
+{"job_name":"llm-devops-pipeline","summary":"ROOT CAUSE:\nThe build failed due to a missing version of the required 'docker-compose' dependency in the pipeline environment, which is necessary for running Docker containers during the test stage.\n\nAFFECTED COMPONENT:\nThe specific file 'docker-compose.yml' in the pipeline environment.\n\nSEVERITY:\nCRITICAL\n\nSUGGESTED FIX:\nStep 1: Update the 'docker-compose.yml' file to include the missing dependency.\nStep 2: Verify that the updated file is correctly configured and includes all necessary dependencies for Docker container execution.\nStep 3: Re-run the pipeline build with an increased environment variable to refresh the dependencies.\n\nESTIMATED FIX TIME:\n30 minutes","model_used":"llama3.2"}
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
